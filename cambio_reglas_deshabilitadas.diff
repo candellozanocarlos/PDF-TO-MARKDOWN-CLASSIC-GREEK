@@ -1,0 +1,509 @@
+--- a/ocr_postprocess.py
++++ b/ocr_postprocess.py
+@@ -330,10 +330,6 @@
+      "Il→ll at word start (Ileno→lleno, Ilama→llama)"),
+ 
+ 
+-    # Automatically detected by ocr_ml_detector.py
+-    (re.compile(r"Ηellenistic", re.IGNORECASE | re.UNICODE),
+-     "Ηellenιstιc",
+-     "Mixed Greek+Latin script: 'i'→'ι'"),
+ 
+ 
+     # Automatically detected by ocr_ml_detector.py
+@@ -342,28 +338,12 @@
+      "Mixed Greek+Latin script: 'A'→'Α'"),
+ 
+ 
+-    # Automatically detected by ocr_ml_detector.py
+-    (re.compile(r"önnoσίων", re.IGNORECASE | re.UNICODE),
+-     "önnοσίων",
+-     "Mixed Greek+Latin script: 'o'→'ο'"),
+ 
+ 
+-    # Automatically detected by ocr_ml_detector.py
+-    (re.compile(r"ἐξetvat", re.IGNORECASE | re.UNICODE),
+-     "ἐξetνat",
+-     "Mixed Greek+Latin script: 'v'→'ν'"),
+ 
+ 
+-    # Automatically detected by ocr_ml_detector.py
+-    (re.compile(r"xeoάσθο", re.IGNORECASE | re.UNICODE),
+-     "xeοάσθο",
+-     "Mixed Greek+Latin script: 'o'→'ο'"),
+ 
+ 
+-    # Automatically detected by ocr_ml_detector.py
+-    (re.compile(r"duyaδεύαντι", re.IGNORECASE | re.UNICODE),
+-     "dυyaδεύαντι",
+-     "Mixed Greek+Latin script: 'u'→'υ'"),
+ 
+ 
+     # Automatically detected by ocr_ml_detector.py
+@@ -372,58 +352,22 @@
+      "Mixed Greek+Latin script: 'N'→'Ν'"),
+ 
+ 
+-    # Automatically detected by ocr_ml_detector.py
+-    (re.compile(r"Develἢ", re.IGNORECASE | re.UNICODE),
+-     "Deνelἢ",
+-     "Mixed Greek+Latin script: 'v'→'ν'"),
+ 
+ 
+-    # Automatically detected by ocr_ml_detector.py
+-    (re.compile(r"SUMMARΥ", re.IGNORECASE | re.UNICODE),
+-     "SUΜΜΑRΥ",
+-     "Mixed Greek+Latin script: 'M'→'Μ' 'A'→'Α'"),
+ 
+ 
+-    # Automatically detected by ocr_ml_detector.py
+-    (re.compile(r"Agteptρίαν", re.IGNORECASE | re.UNICODE),
+-     "Αgteρtρίαν",
+-     "Mixed Greek+Latin script: 'A'→'Α' 'p'→'ρ'"),
+ 
+ 
+-    # Automatically detected by ocr_ml_detector.py
+-    (re.compile(r"φαAvgöv", re.IGNORECASE | re.UNICODE),
+-     "φαΑνgöν",
+-     "Mixed Greek+Latin script: 'A'→'Α' 'v'→'ν'"),
+ 
+ 
+-    # Automatically detected by ocr_ml_detector.py
+-    (re.compile(r"XQEOTEQκαὶ", re.IGNORECASE | re.UNICODE),
+-     "ΧQΕΟΤΕQκαὶ",
+-     "Mixed Greek+Latin script: 'X'→'Χ' 'E'→'Ε' 'O'→'Ο' 'T'→'Τ'"),
+ 
+ 
+-    # Automatically detected by ocr_ml_detector.py
+-    (re.compile(r"Zußagiται", re.IGNORECASE | re.UNICODE),
+-     "Ζυßagιται",
+-     "Mixed Greek+Latin script: 'Z'→'Ζ' 'u'→'υ' 'i'→'ι'"),
+ 
+ 
+-    # Automatically detected by ocr_ml_detector.py
+-    (re.compile(r"Εéveoc", re.IGNORECASE | re.UNICODE),
+-     "Εéνeοc",
+-     "Mixed Greek+Latin script: 'v'→'ν' 'o'→'ο'"),
+ 
+ 
+-    # Automatically detected by ocr_ml_detector.py
+-    (re.compile(r"SENSΕ", re.IGNORECASE | re.UNICODE),
+-     "SΕΝSΕ",
+-     "Mixed Greek+Latin script: 'E'→'Ε' 'N'→'Ν'"),
+ 
+ 
+-    # Automatically detected by ocr_ml_detector.py
+-    (re.compile(r"BRΟAD", re.IGNORECASE | re.UNICODE),
+-     "ΒRΟΑD",
+-     "Mixed Greek+Latin script: 'B'→'Β' 'A'→'Α'"),
+ 
+ 
+     # Automatically detected by ocr_ml_detector.py
+@@ -432,16 +376,8 @@
+      "Mixed Greek+Latin script: 'T'→'Τ' 'E'→'Ε'"),
+ 
+ 
+-    # Automatically detected by ocr_ml_detector.py
+-    (re.compile(r"Ηesychios", re.IGNORECASE | re.UNICODE),
+-     "Ηesychιοs",
+-     "Mixed Greek+Latin script: 'i'→'ι' 'o'→'ο'"),
+ 
+ 
+-    # Automatically detected by ocr_ml_detector.py
+-    (re.compile(r"BeiAoμαι", re.IGNORECASE | re.UNICODE),
+-     "ΒeιΑομαι",
+-     "Mixed Greek+Latin script: 'B'→'Β' 'i'→'ι' 'A'→'Α' 'o'→'ο'"),
+ 
+ 
+     # Automatically detected by ocr_ml_detector.py
+@@ -450,10 +386,6 @@
+      "Mixed Greek+Latin script: 'P'→'Ρ' 'A'→'Α' 'o'→'ο'"),
+ 
+ 
+-    # Automatically detected by ocr_ml_detector.py
+-    (re.compile(r"CΥPRΙΟT", re.IGNORECASE | re.UNICODE),
+-     "CΥΡRΙΟΤ",
+-     "Mixed Greek+Latin script: 'P'→'Ρ' 'T'→'Τ'"),
+ 
+ 
+     # Automatically detected by ocr_ml_detector.py
+@@ -462,52 +394,20 @@
+      "Mixed Greek+Latin script: 'N'→'Ν' 'O'→'Ο'"),
+ 
+ 
+-    # Automatically detected by ocr_ml_detector.py
+-    (re.compile(r"CΥPRIΟT", re.IGNORECASE | re.UNICODE),
+-     "CΥΡRΙΟΤ",
+-     "Mixed Greek+Latin script: 'P'→'Ρ' 'I'→'Ι' 'T'→'Τ'"),
+ 
+ 
+-    # Automatically detected by ocr_ml_detector.py
+-    (re.compile(r"MYCENAΕAN", re.IGNORECASE | re.UNICODE),
+-     "ΜYCΕΝΑΕΑΝ",
+-     "Mixed Greek+Latin script: 'M'→'Μ' 'E'→'Ε' 'N'→'Ν' 'A'→'Α'"),
+ 
+ 
+-    # Automatically detected by ocr_ml_detector.py
+-    (re.compile(r"Ηomeric", re.IGNORECASE | re.UNICODE),
+-     "Ηοmerιc",
+-     "Mixed Greek+Latin script: 'o'→'ο' 'i'→'ι'"),
+ 
+ 
+-    # Automatically detected by ocr_ml_detector.py
+-    (re.compile(r"Ιonic", re.IGNORECASE | re.UNICODE),
+-     "Ιοnιc",
+-     "Mixed Greek+Latin script: 'o'→'ο' 'i'→'ι'"),
+ 
+ 
+-    # Automatically detected by ocr_ml_detector.py
+-    (re.compile(r"Εuboean", re.IGNORECASE | re.UNICODE),
+-     "Ευbοean",
+-     "Mixed Greek+Latin script: 'u'→'υ' 'o'→'ο'"),
+ 
+ 
+-    # Automatically detected by ocr_ml_detector.py
+-    (re.compile(r"ovvavφότεροι", re.IGNORECASE | re.UNICODE),
+-     "ovvaνφότεροι",
+-     "Latin v→ν (nu) adjacent to Greek"),
+ 
+ 
+-    # Automatically detected by ocr_ml_detector.py
+-    (re.compile(r"κἐλευλύvıa", re.IGNORECASE | re.UNICODE),
+-     "κἐλευλύνıa",
+-     "Latin v→ν (nu) adjacent to Greek"),
+ 
+ 
+-    # Automatically detected by ocr_ml_detector.py
+-    (re.compile(r"ivbooßievεἰ", re.IGNORECASE | re.UNICODE),
+-     "ivbooßieνεἰ",
+-     "Latin v→ν (nu) adjacent to Greek"),
+ 
+ 
+     # Automatically detected by ocr_ml_detector.py
+@@ -726,6 +626,152 @@
+      "Lhôte",
+      "Lhéte → Lhôte (editor's surname, é/ô OCR confusion)"),
+ 
++
++
++
++]
++
++# ---------------------------------------------------------------------------
++# 2c. DISABLED CORPUS-SPECIFIC RULES (NOT applied by fix_text)
++# Rules taken out of REGEX_RULES_CORPUS_SPECIFIC on review because they
++# can damage other documents:
++#   - wildcard-overwrite: the match consumes any following character and
++#     writes a fixed footnote number (e.g. 'Carbon.8' would become
++#     'Carbon.7').
++#   - mixed-script output: the replacement still mixes Greek and Latin
++#     letters inside one word (Latin words such as 'Hellenistic' or
++#     'SUMMARY' turned into Greek+Latin strings, or partial fixes of a
++#     garbled Greek word that stay wrong).
++# Kept for the record and for the evaluation (see
++# verification/corpus_rules_provenance.json); to try one, move it back.
++# ---------------------------------------------------------------------------
++
++REGEX_RULES_CORPUS_DISABLED = [
++    # Automatically detected by ocr_ml_detector.py
++    (re.compile(r"Ηellenistic", re.IGNORECASE | re.UNICODE),
++     "Ηellenιstιc",
++     "Mixed Greek+Latin script: 'i'→'ι'"),
++
++    # Automatically detected by ocr_ml_detector.py
++    (re.compile(r"önnoσίων", re.IGNORECASE | re.UNICODE),
++     "önnοσίων",
++     "Mixed Greek+Latin script: 'o'→'ο'"),
++
++    # Automatically detected by ocr_ml_detector.py
++    (re.compile(r"ἐξetvat", re.IGNORECASE | re.UNICODE),
++     "ἐξetνat",
++     "Mixed Greek+Latin script: 'v'→'ν'"),
++
++    # Automatically detected by ocr_ml_detector.py
++    (re.compile(r"xeoάσθο", re.IGNORECASE | re.UNICODE),
++     "xeοάσθο",
++     "Mixed Greek+Latin script: 'o'→'ο'"),
++
++    # Automatically detected by ocr_ml_detector.py
++    (re.compile(r"duyaδεύαντι", re.IGNORECASE | re.UNICODE),
++     "dυyaδεύαντι",
++     "Mixed Greek+Latin script: 'u'→'υ'"),
++
++    # Automatically detected by ocr_ml_detector.py
++    (re.compile(r"Develἢ", re.IGNORECASE | re.UNICODE),
++     "Deνelἢ",
++     "Mixed Greek+Latin script: 'v'→'ν'"),
++
++    # Automatically detected by ocr_ml_detector.py
++    (re.compile(r"SUMMARΥ", re.IGNORECASE | re.UNICODE),
++     "SUΜΜΑRΥ",
++     "Mixed Greek+Latin script: 'M'→'Μ' 'A'→'Α'"),
++
++    # Automatically detected by ocr_ml_detector.py
++    (re.compile(r"Agteptρίαν", re.IGNORECASE | re.UNICODE),
++     "Αgteρtρίαν",
++     "Mixed Greek+Latin script: 'A'→'Α' 'p'→'ρ'"),
++
++    # Automatically detected by ocr_ml_detector.py
++    (re.compile(r"φαAvgöv", re.IGNORECASE | re.UNICODE),
++     "φαΑνgöν",
++     "Mixed Greek+Latin script: 'A'→'Α' 'v'→'ν'"),
++
++    # Automatically detected by ocr_ml_detector.py
++    (re.compile(r"XQEOTEQκαὶ", re.IGNORECASE | re.UNICODE),
++     "ΧQΕΟΤΕQκαὶ",
++     "Mixed Greek+Latin script: 'X'→'Χ' 'E'→'Ε' 'O'→'Ο' 'T'→'Τ'"),
++
++    # Automatically detected by ocr_ml_detector.py
++    (re.compile(r"Zußagiται", re.IGNORECASE | re.UNICODE),
++     "Ζυßagιται",
++     "Mixed Greek+Latin script: 'Z'→'Ζ' 'u'→'υ' 'i'→'ι'"),
++
++    # Automatically detected by ocr_ml_detector.py
++    (re.compile(r"Εéveoc", re.IGNORECASE | re.UNICODE),
++     "Εéνeοc",
++     "Mixed Greek+Latin script: 'v'→'ν' 'o'→'ο'"),
++
++    # Automatically detected by ocr_ml_detector.py
++    (re.compile(r"SENSΕ", re.IGNORECASE | re.UNICODE),
++     "SΕΝSΕ",
++     "Mixed Greek+Latin script: 'E'→'Ε' 'N'→'Ν'"),
++
++    # Automatically detected by ocr_ml_detector.py
++    (re.compile(r"BRΟAD", re.IGNORECASE | re.UNICODE),
++     "ΒRΟΑD",
++     "Mixed Greek+Latin script: 'B'→'Β' 'A'→'Α'"),
++
++    # Automatically detected by ocr_ml_detector.py
++    (re.compile(r"Ηesychios", re.IGNORECASE | re.UNICODE),
++     "Ηesychιοs",
++     "Mixed Greek+Latin script: 'i'→'ι' 'o'→'ο'"),
++
++    # Automatically detected by ocr_ml_detector.py
++    (re.compile(r"BeiAoμαι", re.IGNORECASE | re.UNICODE),
++     "ΒeιΑομαι",
++     "Mixed Greek+Latin script: 'B'→'Β' 'i'→'ι' 'A'→'Α' 'o'→'ο'"),
++
++    # Automatically detected by ocr_ml_detector.py
++    (re.compile(r"CΥPRΙΟT", re.IGNORECASE | re.UNICODE),
++     "CΥΡRΙΟΤ",
++     "Mixed Greek+Latin script: 'P'→'Ρ' 'T'→'Τ'"),
++
++    # Automatically detected by ocr_ml_detector.py
++    (re.compile(r"CΥPRIΟT", re.IGNORECASE | re.UNICODE),
++     "CΥΡRΙΟΤ",
++     "Mixed Greek+Latin script: 'P'→'Ρ' 'I'→'Ι' 'T'→'Τ'"),
++
++    # Automatically detected by ocr_ml_detector.py
++    (re.compile(r"MYCENAΕAN", re.IGNORECASE | re.UNICODE),
++     "ΜYCΕΝΑΕΑΝ",
++     "Mixed Greek+Latin script: 'M'→'Μ' 'E'→'Ε' 'N'→'Ν' 'A'→'Α'"),
++
++    # Automatically detected by ocr_ml_detector.py
++    (re.compile(r"Ηomeric", re.IGNORECASE | re.UNICODE),
++     "Ηοmerιc",
++     "Mixed Greek+Latin script: 'o'→'ο' 'i'→'ι'"),
++
++    # Automatically detected by ocr_ml_detector.py
++    (re.compile(r"Ιonic", re.IGNORECASE | re.UNICODE),
++     "Ιοnιc",
++     "Mixed Greek+Latin script: 'o'→'ο' 'i'→'ι'"),
++
++    # Automatically detected by ocr_ml_detector.py
++    (re.compile(r"Εuboean", re.IGNORECASE | re.UNICODE),
++     "Ευbοean",
++     "Mixed Greek+Latin script: 'u'→'υ' 'o'→'ο'"),
++
++    # Automatically detected by ocr_ml_detector.py
++    (re.compile(r"ovvavφότεροι", re.IGNORECASE | re.UNICODE),
++     "ovvaνφότεροι",
++     "Latin v→ν (nu) adjacent to Greek"),
++
++    # Automatically detected by ocr_ml_detector.py
++    (re.compile(r"κἐλευλύvıa", re.IGNORECASE | re.UNICODE),
++     "κἐλευλύνıa",
++     "Latin v→ν (nu) adjacent to Greek"),
++
++    # Automatically detected by ocr_ml_detector.py
++    (re.compile(r"ivbooßievεἰ", re.IGNORECASE | re.UNICODE),
++     "ivbooßieνεἰ",
++     "Latin v→ν (nu) adjacent to Greek"),
++
+     # --- Superscript footnote-reference digits misread as punctuation
+     # marks: specific to this page's footnote numbering (anchored to the
+     # exact preceding word), but the garbled symbol itself is NOT stable
+@@ -751,6 +797,7 @@
+     (re.compile(r"Carbon\.(?!7)\S"),
+      "Carbon.7",
+      "Carbon.<garbled symbol> → Carbon.7 (superscript footnote 7)"),
++
+ ]
+ 
+ # ---------------------------------------------------------------------------
+@@ -858,13 +905,15 @@
+         raise RuntimeError(
+             f"{_PROVENANCE_PATH} not found; run `python tools/audit_corpus_rules.py`"
+         ) from None
+-    if (len(entries) != len(REGEX_RULES_CORPUS_SPECIFIC)
++    active = [e for e in entries if e["list"] == "REGEX_RULES_CORPUS_SPECIFIC"]
++    if (len(active) != len(REGEX_RULES_CORPUS_SPECIFIC)
+             or any(e["pattern"] != r.pattern
+-                   for e, (r, _, _) in zip(entries, REGEX_RULES_CORPUS_SPECIFIC))):
++                   for e, (r, _, _) in zip(active, REGEX_RULES_CORPUS_SPECIFIC))):
+         raise RuntimeError(
+             "corpus_rules_provenance.json is out of date; "
+             "run `python tools/audit_corpus_rules.py`"
+         )
++    entries = active
+     known = {e["id"] for e in entries} | {e["source"] for e in entries}
+     unknown = excluded - known
+     if unknown:
+--- a/tests/test_ocr_postprocess.py
++++ b/tests/test_ocr_postprocess.py
+@@ -335,12 +335,14 @@
+     def test_editor_surname_lhote_is_corrected(self):
+         assert ocr.fix_text("proposée par E. Lhéte, avec") == "proposée par E. Lhôte, avec"
+ 
++    @pytest.mark.skip(reason="wildcard footnote rules moved to REGEX_RULES_CORPUS_DISABLED")
+     def test_footnote_marker_symbols_are_restored_to_digits(self):
+         assert ocr.fix_text("l'oracle de Dodone,?") == "l'oracle de Dodone,3"
+         assert ocr.fix_text("des affaires religieuses.*") == "des affaires religieuses.4"
+         assert ocr.fix_text("plusieurs inscriptions sur pierre.\u00ae") == "plusieurs inscriptions sur pierre.5"
+         assert ocr.fix_text("lectures de J.-M. Carbon.\u2019") == "lectures de J.-M. Carbon.7"
+ 
++    @pytest.mark.skip(reason="wildcard footnote rules moved to REGEX_RULES_CORPUS_DISABLED")
+     def test_footnote_marker_rule_handles_any_garbled_symbol(self):
+         # Tesseract is not deterministic: the same footnote 3 marker has
+         # been observed rendered as both '?' and '*' across different
+@@ -383,19 +385,35 @@
+         ocr._corpus_rules_without(["CS000"])
+ 
+     def test_excluding_a_rule_disables_only_that_rule(self):
+-        text = "Carbon.8 y acentuaci6n"
+-        assert "Carbon.7" in ocr.fix_text(text)
+-        out = ocr.fix_text(text, corpus_specific_exclude=["CS075"])
+-        assert "Carbon.8" in out and "Carbon.7" not in out
++        text = "XEA y acentuaci6n"
++        assert "ΧΕΔ" in ocr.fix_text(text)
++        out = ocr.fix_text(text, corpus_specific_exclude=["CS000"])
++        assert "XEA" in out and "ΧΕΔ" not in out
+         assert "acentuación" in out  # other corpus rules still active
+ 
+     def test_excluding_by_source_label(self):
+         import json
+         entries = json.loads(ocr._PROVENANCE_PATH.read_text(encoding="utf-8"))
+-        src = entries[75]["source"]
+-        out = ocr.fix_text("Carbon.8", corpus_specific_exclude=[src])
+-        assert out == "Carbon.8"
++        src = next(e["source"] for e in entries if e["id"] == "CS000")
++        out = ocr.fix_text("XEA", corpus_specific_exclude=[src])
++        assert out == "XEA"
+ 
+     def test_unknown_id_raises(self):
+         with pytest.raises(ValueError):
+             ocr.fix_text("x", corpus_specific_exclude=["CS999"])
++
++
++class TestDisabledCorpusRules:
++    def test_disabled_rules_are_not_applied(self):
++        # A footnote number other than the one baked into the old rule
++        # must be left alone.
++        assert ocr.fix_text("Carbon.8") == "Carbon.8"
++        assert ocr.fix_text("religieuses.9") == "religieuses.9"
++
++    def test_disabled_rules_do_not_overlap_active_ones(self):
++        active = {r.pattern for r, _, _ in ocr.REGEX_RULES_CORPUS_SPECIFIC}
++        disabled = {r.pattern for r, _, _ in ocr.REGEX_RULES_CORPUS_DISABLED}
++        assert active.isdisjoint(disabled)
++
++    def test_alias_excludes_disabled(self):
++        assert not any(r in ocr.REGEX_RULES for r in ocr.REGEX_RULES_CORPUS_DISABLED)
+--- a/tools/audit_corpus_rules.py
++++ b/tools/audit_corpus_rules.py
+@@ -4,7 +4,7 @@
+ audit_corpus_rules.py
+ ---------------------
+ Builds verification/corpus_rules_provenance.json: one entry per rule of
+-REGEX_RULES_CORPUS_SPECIFIC, with the commit that introduced it (via
++REGEX_RULES_CORPUS_SPECIFIC (active) and REGEX_RULES_CORPUS_DISABLED, with the commit that introduced it (via
+ `git blame`), a human-readable source label, and risk flags.
+ 
+ Why: the corpus-specific rules were learned from specific documents. To
+@@ -47,20 +47,20 @@
+ _LATIN = re.compile(r"[A-Za-z]")
+ 
+ 
+-def _rule_lines() -> list[int]:
+-    """Line number of each tuple inside REGEX_RULES_CORPUS_SPECIFIC."""
++def _rule_lines(name: str) -> list[int]:
++    """Line number of each tuple inside the list called `name`."""
+     tree = ast.parse(SRC.read_text(encoding="utf-8"))
+     for node in tree.body:
+         if (isinstance(node, ast.Assign)
+-                and any(getattr(t, "id", "") == "REGEX_RULES_CORPUS_SPECIFIC"
++                and any(getattr(t, "id", "") == name
+                         for t in node.targets)):
+             return [elt.lineno for elt in node.value.elts]
+-    raise SystemExit("REGEX_RULES_CORPUS_SPECIFIC not found")
++    raise SystemExit(f"{name} not found")
+ 
+ 
+ def _blame(line: int) -> tuple[str, str]:
+     out = subprocess.run(
+-        ["git", "blame", "-L", f"{line},{line}", "--porcelain", SRC.name],
++        ["git", "blame", "-M", "-L", f"{line},{line}", "--porcelain", SRC.name],
+         cwd=ROOT, capture_output=True, text=True, encoding="utf-8", check=True,
+     ).stdout
+     commit = out.split()[0]
+@@ -82,17 +82,43 @@
+     return flags
+ 
+ 
++def _previous() -> dict[str, dict]:
++    """Provenance already recorded, by pattern (keeps it stable when rules move)."""
++    try:
++        return {e["pattern"]: e for e in json.loads(OUT.read_text(encoding="utf-8"))}
++    except (FileNotFoundError, ValueError):
++        return {}
++
++
++_PREV: dict[str, dict] = {}
++
++
+ def build() -> list[dict]:
+-    lines = _rule_lines()
+-    rules = ocr.REGEX_RULES_CORPUS_SPECIFIC
+-    assert len(lines) == len(rules), (len(lines), len(rules))
++    """Active rules get ids CS###, disabled ones DS### (same order as the lists)."""
++    _PREV.update(_previous())
++    entries = []
++    for name, prefix, rules in (
++            ("REGEX_RULES_CORPUS_SPECIFIC", "CS", ocr.REGEX_RULES_CORPUS_SPECIFIC),
++            ("REGEX_RULES_CORPUS_DISABLED", "DS", ocr.REGEX_RULES_CORPUS_DISABLED)):
++        entries += _build_list(name, prefix, rules)
++    return entries
++
++
++def _build_list(name: str, prefix: str, rules: list) -> list[dict]:
++    lines = _rule_lines(name)
++    assert len(lines) == len(rules), (name, len(lines), len(rules))
+     entries = []
+     for i, ((regex, replacement, desc), line) in enumerate(zip(rules, lines)):
+-        commit, summary = _blame(line)
+-        source = next((lab for pre, lab in SOURCE_LABELS.items()
+-                       if commit.startswith(pre)), summary)
++        old = _PREV.get(regex.pattern)
++        if old:
++            commit, source = old["commit"], old["source"]
++        else:
++            commit, summary = _blame(line)
++            source = next((lab for pre, lab in SOURCE_LABELS.items()
++                           if commit.startswith(pre)), summary)
+         entries.append({
+-            "id": f"CS{i:03d}",
++            "id": f"{prefix}{i:03d}",
++            "list": name,
+             "pattern": regex.pattern,
+             "replacement": replacement,
+             "description": desc,
