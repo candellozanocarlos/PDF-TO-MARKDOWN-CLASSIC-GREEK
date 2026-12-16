@@ -32,7 +32,7 @@ In BibTeX format:
 }
 ```
 
-Full metadata (author, license, keywords) is also available in the [`CITATION.cff`](./CITATION.cff) file of this repository, and GitHub displays it directly with the **"Cite this repository"** button in the sidebar.
+Full metadata (author, license, keywords) is also available in the [`CITATION.cff`](./CITATION.cff) file of this repository.
 
 ## Why Markdown and not another format
 
